@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="icon" href="{% static 'Icon.jpg' %}">
+    <title>Авторизация</title>
+    <a href="{% url 'guest_products' %}">Войти как гость</a>
+</head>
+<body>
+    <h1>Авторизация</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="login" placeholder="Логин"><br><br>
+        <input type="password" name="password" placeholder="Пароль"><br><br>
+        <button type="submit">Войти</button>
+    </form>
+
+    {% if error %}
+        <p style="color:red">{{ error }}</p>
+    {% endif %}
+</body>
+</html>
